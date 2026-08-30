@@ -1,0 +1,23 @@
+import { chromium } from '/Users/prometheus/node_modules/playwright/index.mjs';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
+page.setDefaultTimeout(5000);
+await page.goto('file:///Users/prometheus/Documents/math-magic-academy/index.html#map');
+await page.waitForTimeout(700);
+await page.screenshot({ path: 'qa-shots/map-with-games.png', fullPage: true });
+// comma acceptance probe: seed boss room b1 via UI
+await page.evaluate(() => { location.hash = 'game/boss'; });
+await page.waitForTimeout(500);
+await page.locator('#app button:visible', { hasText: /room 1/i }).first().click();
+await page.waitForTimeout(500);
+const inputs = page.locator('.exercise-card input:visible');
+await inputs.nth(0).fill('1,325');
+await inputs.nth(1).fill('325');
+await inputs.nth(2).fill('263');
+await inputs.nth(3).fill('412');
+await page.locator('#app button:visible', { hasText: /Check|Провери/i }).first().click();
+await page.waitForTimeout(400);
+const fb = await page.locator('#app .feedback').getAttribute('class');
+const badge = await page.evaluate(() => !!window.MMA.state.get().boss.badges.b1);
+console.log('comma-accept feedback:', fb, '| badge b1:', badge);
+await browser.close();
