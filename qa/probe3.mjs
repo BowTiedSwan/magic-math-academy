@@ -1,5 +1,5 @@
 import { chromium } from '/Users/prometheus/node_modules/playwright/index.mjs';
-const APP = 'file:///Users/prometheus/Documents/math-magic-academy/index.html';
+const APP = process.env.QA_APP || 'http://127.0.0.1:4173/';
 const ROUTES = ['intro','map','level/L0','level/L1','level/L2','level/L3','level/L4','level/L5','level/L6','level/L7','game/potion','game/flight','game/cave','game/boss','vocab','parent','accounts'];
 const results = [];
 const rec = (id, pass, detail = '') => { results.push({ id, pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${id}${detail ? ' — ' + detail : ''}`); };

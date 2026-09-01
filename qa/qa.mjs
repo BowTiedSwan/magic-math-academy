@@ -1,7 +1,7 @@
 import { chromium } from '/Users/prometheus/node_modules/playwright/index.mjs';
 import { mkdirSync } from 'fs';
 
-const APP = 'file:///Users/prometheus/Documents/math-magic-academy/index.html';
+const APP = process.env.QA_APP || 'http://127.0.0.1:4173/';
 const SHOTS = '/var/folders/5z/xjtf7jh927d89fg8p439ppf80000gn/T/opencode/mathproblems/qa-shots';
 mkdirSync(SHOTS, { recursive: true });
 

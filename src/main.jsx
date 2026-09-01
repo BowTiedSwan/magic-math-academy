@@ -5,4 +5,4 @@ import '../legacy/css/style.css';
 import '../legacy/css/vocab.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('app')).render(<App />);

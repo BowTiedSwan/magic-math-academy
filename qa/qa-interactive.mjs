@@ -1,6 +1,6 @@
 import { chromium } from '/Users/prometheus/node_modules/playwright/index.mjs';
 
-const APP = 'file:///Users/prometheus/Documents/math-magic-academy/index.html';
+const APP = process.env.QA_APP || 'http://127.0.0.1:4173/';
 const results = [];
 const rec = (id, pass, detail = '') => { results.push({ id, pass, detail }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${id}${detail ? ' — ' + detail : ''}`); };
 

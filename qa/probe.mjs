@@ -1,8 +1,13 @@
 import { chromium } from '/Users/prometheus/node_modules/playwright/index.mjs';
+const APP = process.env.QA_APP || 'http://127.0.0.1:4173/';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
 page.setDefaultTimeout(5000);
-await page.goto('file:///Users/prometheus/Documents/math-magic-academy/index.html#map');
+await page.goto(APP + '#accounts');
+await page.waitForTimeout(600);
+await page.evaluate(() => window.MMA.users.create('Probe', 1));
+await page.waitForTimeout(300);
+await page.goto(APP + '#map');
 await page.waitForTimeout(700);
 await page.screenshot({ path: 'qa-shots/map-with-games.png', fullPage: true });
 // comma acceptance probe: seed boss room b1 via UI

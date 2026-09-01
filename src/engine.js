@@ -29,6 +29,8 @@ export function emitStateChange() {
   listeners.forEach(function (cb) { cb(); });
 }
 
+if (!MMA.state.__mmaWrapped) {
+MMA.state.__mmaWrapped = true;
 ['completeLevel', 'completeGame', 'completeBossProblem', 'save', 'reset', 'setLanguage'].forEach(function (name) {
   const original = MMA.state[name];
   if (typeof original === 'function') {
@@ -39,8 +41,10 @@ export function emitStateChange() {
     };
   }
 });
+}
 
-if (MMA.users) {
+if (MMA.users && !MMA.users.__mmaWrapped) {
+  MMA.users.__mmaWrapped = true;
   ['setActive', 'create', 'remove', 'rename'].forEach(function (name) {
     const original = MMA.users[name];
     if (typeof original === 'function') {
