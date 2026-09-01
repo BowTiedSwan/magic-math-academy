@@ -9,3 +9,4 @@ The app is now a Vite build. Run QA against the preview server:
   node qa/probe3.mjs        # 55 checks: language purity + vocab SRS smoke
 
 Override target with QA_APP=http://... env var.
+node qa/lesson-smoke.mjs  # end-to-end L0 lesson flow: slides, all 8 exercises, hint ladder, stars
